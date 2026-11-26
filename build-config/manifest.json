@@ -1,0 +1,23 @@
+{
+  "id": "obsidian-highlight-blocks",
+  "name": "高亮块",
+  "minAppVersion": "1.8.10",
+  "description": "一款受 flomo 和 Sidebar Highlights 启发的强大笔记插件。创建美观的语义高亮块，支持自定义主题、标签、双向链接和全文搜索。非常适合知识管理和研究使用。",
+  "author": "LLL",
+  "fundingUrl": "",
+  "isDesktopOnly": false,
+  "keywords": [
+    "highlight",
+    "blocks",
+    "notes",
+    "annotations",
+    "flomo",
+    "sidebar",
+    "bidirectional links"
+  ],
+  "styles": [
+    "styles.css"
+  ],
+  "version": "1.0.0",
+  "authorUrl": "https://github.com/li228398"
+}

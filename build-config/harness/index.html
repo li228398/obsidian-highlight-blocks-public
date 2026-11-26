@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高亮块插件 · 模拟视图（侧边栏 + 小镇居民）</title>
+  <style>
+    :root {
+      --background-primary: #1e1e2e;
+      --background-secondary: #282840;
+      --background-modifier-border: #404060;
+      --background-modifier-active: #34344e;
+      --text-normal: #e0e0f0;
+      --text-muted: #8888b0;
+      --text-faint: #6666a0;
+      --color-accent: #6c8cd5;
+      --color-accent-rgb: 108, 140, 213;
+      --hb-paper-bg: #f5efe8;
+      --hb-paper-bg-dark: #2a2a33;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--background-primary); color: var(--text-normal); font-family: -apple-system, 'Microsoft YaHei', sans-serif; }
+    #root { height: 100vh; }
+
+    /* 侧边栏卡片最小样式（插件 styles.css 不在此打包内，这里补一份以便可视化） */
+    .hb-sidebar-card {
+      border: 1px solid var(--background-modifier-border);
+      border-radius: 10px;
+      background: var(--background-secondary);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .hb-sidebar-date { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .hb-card-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .hb-sidebar-content { font-size: 12px; color: var(--text-normal); line-height: 1.4; }
+    .hb-sidebar-bottom { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 11px; color: var(--text-muted); }
+    .hb-sidebar-filename { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; }
+
+    /* 错误浮层 */
+    #error-overlay {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      max-height: 50vh; overflow: auto;
+      background: #2b0d0d; border-bottom: 2px solid #ef4444;
+      color: #ffd7d7; font-size: 12px; padding: 10px 14px;
+    }
+    #error-overlay .err-item { border-bottom: 1px solid #5a2020; padding: 6px 0; }
+    #error-overlay pre { white-space: pre-wrap; word-break: break-all; margin: 4px 0 0; color: #ffb3b3; }
+  </style>
+</head>
+<body>
+  <div id="error-overlay"></div>
+  <div id="root"></div>
+  <script src="./harness.js"></script>
+</body>
+</html>
